@@ -1,0 +1,6 @@
+body {
+    border: 10px solid #4F46E5; /* Adds a noticeable indigo border around your page */
+}
+h1 {
+    color: #EF4444 !important; /* Forces your main heading to turn bright red */
+}

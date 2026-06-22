@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Waseem Nedal Idries — Software Engineer</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap"
+        rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace'],
+                    },
+                    colors: {
+                        dark: '#0b1120',
+                        card: '#111827',
+                        border: '#1f2937',
+                        accent: '#f59e0b',
+                        'accent-dim': '#d97706',
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.6s ease-out forwards',
+                        'slide-up': 'slideUp 0.6s ease-out forwards',
+                    },
+                    keyframes: {
+                        fadeIn: { '0%': { opacity: '0' }, '100%': { opacity: '1' } },
+                        slideUp: { '0%': { opacity: '0', transform: 'translateY(20px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } },
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+        }
+
+        .skill-card,
+        .project-card {
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .skill-card:hover,
+        .project-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px -8px rgba(0, 0, 0, 0.4);
+        }
+
+        .nav-link::after {
+            content: '';
+            display: block;
+            width: 0;
+            height: 2px;
+            background: #f59e0b;
+            transition: width 0.25s;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .timeline-dot {
+            box-shadow: 0 0 0 4px #0b1120, 0 0 0 6px #f59e0b;
+        }
+
+        .section-hidden {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s ease-out;
+        }
+
+        .section-visible {
+            opacity: 1 !important;
+            transform: translateY(0) !important;
+        }
+    </style>
+</head>
+
+<body class="bg-dark text-slate-300 antialiased selection:bg-accent/30 selection:text-white">
+
+    <!-- ========== NAVBAR ========== -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+        <div class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="#hero" class="text-lg font-bold text-white tracking-tight font-mono">&lt;Waseem /&gt;</a>
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+                <a href="#about" class="nav-link text-slate-400 hover:text-white transition-colors">About</a>
+                <a href="#skills" class="nav-link text-slate-400 hover:text-white transition-colors">Skills</a>
+                <a href="#experience" class="nav-link text-slate-400 hover:text-white transition-colors">Experience</a>
+                <a href="#projects" class="nav-link text-slate-400 hover:text-white transition-colors">Projects</a>
+                <a href="#contact"
+                    class="bg-accent hover:bg-accent-dim text-black font-semibold px-5 py-2 rounded-lg transition-colors text-sm">Contact</a>
+            </div>
+            <button id="mobile-menu-btn" class="md:hidden text-white p-2" aria-label="Toggle menu">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-card/95 backdrop-blur border-t border-border">
+            <div class="px-6 py-4 flex flex-col gap-4 text-sm font-medium">
+                <a href="#about" class="text-slate-400 hover:text-white transition-colors">About</a>
+                <a href="#skills" class="text-slate-400 hover:text-white transition-colors">Skills</a>
+                <a href="#experience" class="text-slate-400 hover:text-white transition-colors">Experience</a>
+                <a href="#projects" class="text-slate-400 hover:text-white transition-colors">Projects</a>
+                <a href="#contact" class="text-accent font-semibold">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ========== HERO ========== -->
+    <section id="hero" class="min-h-screen flex items-center relative overflow-hidden">
+        <div class="absolute inset-0 opacity-[0.03] pointer-events-none"
+            style="background-image: radial-gradient(circle at 25% 50%, #f59e0b 0%, transparent 50%);"></div>
+        <div class="max-w-5xl mx-auto px-6 w-full pt-24">
+            <div class="animate-fade-in">
+                <p class="font-mono text-accent text-sm font-medium mb-4">Hi, my name is</p>
+                <h1 class="text-5xl md:text-7xl font-extrabold text-white leading-tight tracking-tight mb-3">
+                    Waseem Nedal Idries
+                </h1>
+                <h2 class="text-3xl md:text-5xl font-bold text-slate-500 leading-tight tracking-tight mb-6">
+                    Software Engineer
+                </h2>
+                <div class="flex items-center gap-2 text-slate-400 font-mono text-sm mb-8">
+                    <span class="inline-block w-2 h-2 rounded-full bg-accent animate-pulse"></span>
+                    <span>PHP &bull; Laravel &bull; Full Stack &bull; 4.5+ Yrs</span>
+                </div>
+                <p class="text-lg text-slate-400 max-w-2xl leading-relaxed mb-10">
+                    Results-driven PHP/Laravel developer with 4.5+ years of experience building,
+                    maintaining, and optimizing scalable web applications. Skilled in backend and
+                    frontend development, RESTful API design, and database optimization with a strong
+                    focus on clean, maintainable code.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="mailto:wasem7915@gmail.com"
+                        class="bg-accent hover:bg-accent-dim text-black font-semibold px-6 py-3 rounded-lg transition-colors inline-flex items-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                        </svg>
+                        Get in Touch
+                    </a>
+                    <a href="https://github.com/wasem1a1w-sketch" target="_blank"
+                        class="border border-slate-600 hover:border-accent text-slate-300 hover:text-accent font-medium px-6 py-3 rounded-lg transition-all inline-flex items-center gap-2">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path
+                                d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
+                        </svg>
+                        GitHub Profile
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== ABOUT ========== -->
+    <section id="about" class="py-24 section-hidden">
+        <div class="max-w-5xl mx-auto px-6">
+            <p class="font-mono text-accent text-sm font-medium mb-2">01. &nbsp;About Me</p>
+            <h2 class="text-3xl font-bold text-white mb-10">A bit about my journey</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="md:col-span-2 space-y-5 text-slate-400 leading-relaxed">
+                    <p>
+                        I'm a results-driven <strong class="text-white">PHP/Laravel developer</strong> with
+                        <strong class="text-accent">4.5+ years</strong> of professional experience building,
+                        maintaining, and optimizing scalable web applications. I specialize in backend and
+                        frontend development, RESTful API design and integration, and database optimization
+                        with a strong focus on clean, maintainable code.
+                    </p>
+                    <p>
+                        Throughout my career, I've delivered efficient solutions that improve application
+                        performance, designed secure authentication systems using Laravel Passport and Sanctum,
+                        and collaborated effectively with cross-functional teams to achieve business goals.
+                        I'm experienced with MVC architecture, OOP principles, queue workers, and
+                        containerized development environments.
+                    </p>
+                    <p>
+                        Based in <strong class="text-white">Amman, Jordan</strong>, I hold a Bachelor's degree
+                        in Software Engineering from Al-Balqa Applied University and I'm always eager to
+                        explore new tools and patterns to deliver better software.
+                    </p>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-card border border-border rounded-xl p-5 text-center">
+                        <div class="text-3xl font-bold text-accent">4.5+</div>
+                        <div class="text-sm text-slate-500 mt-1">Years Experience</div>
+                    </div>
+                    <div class="bg-card border border-border rounded-xl p-5 text-center">
+                        <div class="text-3xl font-bold text-accent">5+</div>
+                        <div class="text-sm text-slate-500 mt-1">Projects Shipped</div>
+                    </div>
+                    <div class="bg-card border border-border rounded-xl p-5 text-center">
+                        <div class="text-3xl font-bold text-accent">10+</div>
+                        <div class="text-sm text-slate-500 mt-1">Technologies</div>
+                    </div>
+                    <div class="bg-card border border-border rounded-xl p-5 text-center">
+                        <div class="text-3xl font-bold text-accent">2+</div>
+                        <div class="text-sm text-slate-500 mt-1">Companies</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SKILLS ========== -->
+    <section id="skills" class="py-24 section-hidden">
+        <div class="max-w-5xl mx-auto px-6">
+            <p class="font-mono text-accent text-sm font-medium mb-2">02. &nbsp;Skills &amp; Tools</p>
+            <h2 class="text-3xl font-bold text-white mb-10">My tech stack</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Languages -->
+                <div class="bg-card border border-border rounded-xl p-6 skill-card">
+                    <div class="text-accent text-2xl mb-4">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold text-white mb-3">Languages</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span
+                            class="px-3 py-1 bg-dark border border-border text-sm text-slate-300 rounded-md">PHP</span>
+                        <span
+                            class="px-3 py-1 bg-dark border border-border text-sm text-slate-300 rounded-md">JavaScript</span>
+                        <span
+                            class="px-3 py-1 bg-dark border border-border text-sm text-slate-300 rounded-md">SQL</span>
+                        <span
+                            class="px-3 py-1 bg-dark border border-border text-sm text-slate-300 rounded-md">HTML</span>
+                        <span
+                            class="px-3 py-1 bg-dark border border-border text-sm text-slate-300 rounded-md">CSS</span>
+                    </div>
+                </div>
+                <!-- Backend -->
+                <div class="bg-card border border-border rounded-xl p-6 skill-card">
+                    <div class="text-accent text-2xl mb-4">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01" />
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold text-white mb-3">Backend</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span
+                            class="px-3 py-1 bg-dark border border-border text-sm text-slate-300 rounded-md">Laravel</span>
+                        <span
+                            class="px-3 py-1 bg-dark border border-border text-sm text-slate-300 rounded-md">Livewire</span>
+                        <span
+                            class="px-3 py-1 bg-dark border border-border text-sm text-slate-300 rounded-md">Inertia.js</span>
+                        <span class="px-3 py-1 bg-dark border border-border text-sm text-slate-300 rounded-md">REST
+                            APIs</span>
+                        <span class="px-3 py-1 bg-dark border border-border text-sm text-slate-300 rounded-md">Laravel
+                            Reverb</span>
+                        <span class="px-3 py-1 bg-dark border border-border text-sm text-slate-300 rounded-md">Payment
+                            Integration</span>
+                    </div>
+                </div>
+                <!-- Frontend -->
+                <div class="bg-card border border-border rounded-xl p-6 skill-card">
+                    <div class="text-accent text-2xl mb-4">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold text-white mb-3">Frontend</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span
+                            class="px-3 py-1 bg-dark border border-border text-sm text-slate-300 rounded-md">Vue.js</span>
+                        <span
+                            class="px-3 py-1 bg-dark border border-border text-sm text-slate-300 rounded-md">Alpine.js</span>
+                        <span
+                            class="px-3 py-1 bg-dark border border-border text-sm text-slate-300 rounded-md">Pinia</span>
+                        <span class="px-3 py-1 bg-dark border border-border text-sm text-slate-300 rounded-md">Tailwind
+                            CSS</span>
+                        <span
+                            class="px-3 py-1 bg-dark border border-border text-sm text-slate-300 rounded-md">Bootstrap</span>
+                        <span
+                            class="px-3 py-1 bg-dark border border-border text-sm text-slate-300 rounded-md">Blade</span>
+                    </div>
+                </div>
+                <!-- Database -->
+                <div class="bg-card border border-border rounded-xl p-6 skill-card">
+                    <div class="text-accent text-2xl mb-4">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4" />
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold text-white mb-3">Database &amp; Storage</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span
+                            class="px-3 py-1 bg-dark border border-border text-sm text-slate-300 rounded-md">MySQL</span>
+                        <span class="px-3 py-1 bg-dark border border-border text-sm text-slate-300 rounded-md">Database
+                            Design</span>
+                        <span class="px-3 py-1 bg-dark border border-border text-sm text-slate-300 rounded-md">Query
+                            Optimization</span>
+                        <span class="px-3 py-1 bg-dark border border-border text-sm text-slate-300 rounded-md">Data
+                            Migration</span>
+                        <span
+                            class="px-3 py-1 bg-dark border border-border text-sm text-slate-300 rounded-md">Redis</span>
+                    </div>
+                </div>
+                <!-- DevOps -->
+                <div class="bg-card border border-border rounded-xl p-6 skill-card">
+                    <div class="text-accent text-2xl mb-4">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold text-white mb-3">Version Control &amp; DevOps</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span
+                            class="px-3 py-1 bg-dark border border-border text-sm text-slate-300 rounded-md">Git</span>
+                        <span
+                            class="px-3 py-1 bg-dark border border-border text-sm text-slate-300 rounded-md">GitHub</span>
+                        <span
+                            class="px-3 py-1 bg-dark border border-border text-sm text-slate-300 rounded-md">GitLab</span>
+                        <span
+                            class="px-3 py-1 bg-dark border border-border text-sm text-slate-300 rounded-md">Docker</span>
+                        <span
+                            class="px-3 py-1 bg-dark border border-border text-sm text-slate-300 rounded-md">Linux</span>
+                    </div>
+                </div>
+                <!-- Testing -->
+                <div class="bg-card border border-border rounded-xl p-6 skill-card">
+                    <div class="text-accent text-2xl mb-4">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold text-white mb-3">Practices &amp; Methodologies</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span
+                            class="px-3 py-1 bg-dark border border-border text-sm text-slate-300 rounded-md">OOP</span>
+                        <span class="px-3 py-1 bg-dark border border-border text-sm text-slate-300 rounded-md">MVC
+                            Architecture</span>
+                        <span class="px-3 py-1 bg-dark border border-border text-sm text-slate-300 rounded-md">RESTful
+                            Design</span>
+                        <span class="px-3 py-1 bg-dark border border-border text-sm text-slate-300 rounded-md">API
+                            Documentation</span>
+                        <span class="px-3 py-1 bg-dark border border-border text-sm text-slate-300 rounded-md">Clean
+                            Code</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== EXPERIENCE ========== -->
+    <section id="experience" class="py-24 section-hidden">
+        <div class="max-w-5xl mx-auto px-6">
+            <p class="font-mono text-accent text-sm font-medium mb-2">03. &nbsp;Experience</p>
+            <h2 class="text-3xl font-bold text-white mb-10">Where I've worked</h2>
+            <div class="space-y-0">
+                <!-- MQ Planet -->
+                <div class="relative pl-8 pb-12 border-l-2 border-border last:pb-0">
+                    <div class="timeline-dot absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-accent"></div>
+                    <div class="bg-card border border-border rounded-xl p-6">
+                        <div class="flex flex-wrap items-start justify-between gap-2 mb-2">
+                            <div>
+                                <h3 class="text-lg font-semibold text-white">PHP Laravel Developer</h3>
+                                <p class="text-accent font-medium text-sm">MQ Planet</p>
+                            </div>
+                            <span class="text-xs text-slate-500 font-mono">Sep 2022 — Present</span>
+                        </div>
+                        <ul class="text-sm text-slate-400 space-y-2 list-disc list-inside mt-4">
+                            <li>Developed and maintained multiple Laravel-based web applications serving thousands of
+                                users with high performance and responsiveness</li>
+                            <li>Designed and implemented RESTful APIs for internal services and third-party
+                                integrations, ensuring secure data exchange</li>
+                            <li>Optimized MySQL database queries and schemas, improving overall application speed</li>
+                            <li>Implemented robust authentication and authorization systems using Laravel Passport and
+                                Sanctum</li>
+                            <li>Led Full stack development initiatives using Git/Gitlab for version control</li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- Double Support -->
+                <div class="relative pl-8 pb-12 border-l-2 border-border last:pb-0">
+                    <div class="timeline-dot absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-accent"></div>
+                    <div class="bg-card border border-border rounded-xl p-6">
+                        <div class="flex flex-wrap items-start justify-between gap-2 mb-2">
+                            <div>
+                                <h3 class="text-lg font-semibold text-white">Junior PHP Developer</h3>
+                                <p class="text-accent font-medium text-sm">Double Support</p>
+                            </div>
+                            <span class="text-xs text-slate-500 font-mono">Dec 2021 — Aug 2022</span>
+                        </div>
+                        <ul class="text-sm text-slate-400 space-y-2 list-disc list-inside mt-4">
+                            <li>Built and maintained web applications using Laravel and PHP, contributing to 5+
+                                successful project deliveries</li>
+                            <li>Designed database schemas and managed data migrations for scalable application
+                                architecture</li>
+                            <li>Applied OOP principles and MVC architecture following Laravel best practices and coding
+                                standards</li>
+                            <li>Gained hands-on experience with REST API development, authentication mechanisms, and API
+                                documentation</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== PROJECTS ========== -->
+    <section id="projects" class="py-24 section-hidden">
+        <div class="max-w-5xl mx-auto px-6">
+            <p class="font-mono text-accent text-sm font-medium mb-2">04. &nbsp;Projects</p>
+            <h2 class="text-3xl font-bold text-white mb-10">Things I've built</h2>
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Laravel E-Commerce (Demo Project) -->
+                <div class="bg-card border border-border rounded-xl p-6 project-card">
+                    <div class="flex items-center gap-2 mb-4">
+                        <svg class="w-6 h-6 text-accent flex-shrink-0" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                        </svg>
+                        <h3 class="text-lg font-semibold text-white">Laravel E-Commerce</h3>
+                    </div>
+                    <p class="text-sm text-slate-400 mb-4 leading-relaxed">
+                        A full-stack e-commerce platform with product management, shopping cart, Stripe/PayPal checkout,
+                        real-time notifications via WebSockets, role-based admin dashboard, product reviews &amp;
+                        ratings, and order tracking.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-5">
+                        <span class="text-xs px-2 py-1 bg-dark border border-border rounded text-slate-400">Laravel
+                            13</span>
+                        <span class="text-xs px-2 py-1 bg-dark border border-border rounded text-slate-400">Vue 3</span>
+                        <span
+                            class="text-xs px-2 py-1 bg-dark border border-border rounded text-slate-400">Inertia.js</span>
+                        <span class="text-xs px-2 py-1 bg-dark border border-border rounded text-slate-400">MySQL</span>
+                        <span
+                            class="text-xs px-2 py-1 bg-dark border border-border rounded text-slate-400">Reverb</span>
+                        <span
+                            class="text-xs px-2 py-1 bg-dark border border-border rounded text-slate-400">Stripe</span>
+                        <span
+                            class="text-xs px-2 py-1 bg-dark border border-border rounded text-slate-400">Docker</span>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <a href="https://github.com/wasem1a1w-sketch/demo-project" target="_blank"
+                            class="text-sm text-accent hover:underline inline-flex items-center gap-1">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
+                            </svg>
+                            Source Code
+                        </a>
+                        <a href="https://demo-project-production-8ced.up.railway.app" target="_blank"
+                            class="text-sm text-slate-500 hover:text-white transition-colors inline-flex items-center gap-1">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                            </svg>
+                            Live Demo
+                        </a>
+                    </div>
+                </div>
+                <!-- Lockbox -->
+                <div class="bg-card border border-border rounded-xl p-6 project-card">
+                    <div class="flex items-center gap-2 mb-4">
+                        <svg class="w-6 h-6 text-accent flex-shrink-0" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                        </svg>
+                        <h3 class="text-lg font-semibold text-white">Lockbox</h3>
+                    </div>
+                    <p class="text-sm text-slate-400 mb-4 leading-relaxed">
+                        A CLI password vault written in Go that stores credentials in an AES-256-GCM encrypted file on
+                        disk. Features PBKDF2 key derivation with 100,000 SHA-256 iterations and full CRUD operations
+                        via the command line.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-5">
+                        <span class="text-xs px-2 py-1 bg-dark border border-border rounded text-slate-400">Go</span>
+                        <span
+                            class="text-xs px-2 py-1 bg-dark border border-border rounded text-slate-400">AES-256-GCM</span>
+                        <span
+                            class="text-xs px-2 py-1 bg-dark border border-border rounded text-slate-400">PBKDF2</span>
+                        <span class="text-xs px-2 py-1 bg-dark border border-border rounded text-slate-400">CLI</span>
+                        <span
+                            class="text-xs px-2 py-1 bg-dark border border-border rounded text-slate-400">Cryptography</span>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <a href="https://github.com/wasem1a1w-sketch/lockbox" target="_blank"
+                            class="text-sm text-accent hover:underline inline-flex items-center gap-1">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
+                            </svg>
+                            Source Code
+                        </a>
+                    </div>
+                </div>
+                <!-- Project 3 -->
+                <!-- <div class="bg-card border border-border rounded-xl p-6 project-card">
+                    <div class="flex items-center gap-2 mb-4">
+                        <svg class="w-6 h-6 text-accent flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                        <h3 class="text-lg font-semibold text-white">[PROJECT_NAME]</h3>
+                    </div>
+                    <p class="text-sm text-slate-400 mb-4 leading-relaxed">
+                        [PROJECT_DESCRIPTION] — A secure multi-tenant SaaS platform with role-based access control and subscription management.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-5">
+                        <span class="text-xs px-2 py-1 bg-dark border border-border rounded text-slate-400">Laravel</span>
+                        <span class="text-xs px-2 py-1 bg-dark border border-border rounded text-slate-400">Vue.js</span>
+                        <span class="text-xs px-2 py-1 bg-dark border border-border rounded text-slate-400">MySQL</span>
+                        <span class="text-xs px-2 py-1 bg-dark border border-border rounded text-slate-400">Docker</span>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <a href="https://github.com/wasem1a1w-sketch/[REPO]" target="_blank" class="text-sm text-accent hover:underline inline-flex items-center gap-1">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                            Source Code
+                        </a>
+                    </div>
+                </div> -->
+                <!-- Project 4 -->
+                <!-- <div class="bg-card border border-border rounded-xl p-6 project-card">
+                    <div class="flex items-center gap-2 mb-4">
+                        <svg class="w-6 h-6 text-accent flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+                        <h3 class="text-lg font-semibold text-white">[PROJECT_NAME]</h3>
+                    </div>
+                    <p class="text-sm text-slate-400 mb-4 leading-relaxed">
+                        [PROJECT_DESCRIPTION] — An open-source package/tool that simplifies API development in Laravel applications.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-5">
+                        <span class="text-xs px-2 py-1 bg-dark border border-border rounded text-slate-400">PHP</span>
+                        <span class="text-xs px-2 py-1 bg-dark border border-border rounded text-slate-400">Laravel</span>
+                        <span class="text-xs px-2 py-1 bg-dark border border-border rounded text-slate-400">Composer</span>
+                        <span class="text-xs px-2 py-1 bg-dark border border-border rounded text-slate-400">REST API</span>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <a href="https://github.com/wasem1a1w-sketch/[REPO]" target="_blank" class="text-sm text-accent hover:underline inline-flex items-center gap-1">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                            Source Code
+                        </a>
+                    </div>
+                </div> -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CONTACT ========== -->
+    <!-- <section id="contact" class="py-24 section-hidden">
+        <div class="max-w-3xl mx-auto px-6 text-center">
+            <p class="font-mono text-accent text-sm font-medium mb-2">05. &nbsp;Get In Touch</p>
+            <h2 class="text-3xl font-bold text-white mb-6">Let's work together</h2>
+            <p class="text-slate-400 max-w-xl mx-auto leading-relaxed mb-10">
+                I'm currently open to new opportunities and collaborations. Whether you have
+                a project in mind or just want to say hi, feel free to reach out.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="mailto:wasem7915@gmail.com" class="bg-accent hover:bg-accent-dim text-black font-semibold px-8 py-4 rounded-lg transition-colors inline-flex items-center gap-3 text-lg">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                    wasem7915@gmail.com
+                </a>
+                <a href="https://github.com/wasem1a1w-sketch" target="_blank" class="border border-slate-600 hover:border-accent text-slate-300 hover:text-accent font-medium px-8 py-4 rounded-lg transition-all inline-flex items-center gap-3 text-lg">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                    GitHub
+                </a>
+            </div>
+        </div>
+    </section> -->
+    <section id="contact"
+        class="py-20 bg-dark section-hidden transition-all duration-1000 transform translate-y-10 opacity-0">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-white tracking-tight">Get In Touch</h2>
+                <div class="h-1 w-20 bg-accent mx-auto mt-4 rounded-full"></div>
+                <p class="text-gray-400 mt-4 max-w-xl mx-auto">Have a project in mind or just want to chat? Drop me a
+                    message below!</p>
+            </div>
+
+            <div class="bg-card border border-border p-8 rounded-2xl shadow-xl max-w-2xl mx-auto">
+                <form action="/submit-contact" method="POST" class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-2">Your Name</label>
+                        <input type="text" name="name" required
+                            class="w-full bg-dark border border-border rounded-lg px-4 py-3 text-white focus:outline-none focus:border-accent font-sans transition-colors"
+                            placeholder="Waseem Nedal">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-2">Email Address</label>
+                        <input type="email" name="email" required
+                            class="w-full bg-dark border border-border rounded-lg px-4 py-3 text-white focus:outline-none focus:border-accent font-sans transition-colors"
+                            placeholder="waseem@example.com">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-2">Message</label>
+                        <textarea name="message" rows="5" required
+                            class="w-full bg-dark border border-border rounded-lg px-4 py-3 text-white focus:outline-none focus:border-accent font-sans transition-colors resize-none"
+                            placeholder="Hey! Let's talk about building some Go systems..."></textarea>
+                    </div>
+
+                    <button type="submit"
+                        class="w-full bg-accent hover:bg-accent-dim text-dark font-bold py-3 px-6 rounded-lg transition-all transform hover:-translate-y-0.5 duration-200">
+                        Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="border-t border-border py-8 text-center text-sm text-slate-600">
+        <div class="max-w-5xl mx-auto px-6">
+            <p>&copy; 2026 Waseem Nedal Idries. Built with Laravel's favorite frontend — Tailwind CSS.</p>
+        </div>
+    </footer>
+
+    <!-- ========== SCRIPTS ========== -->
+    <script>
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-card/90', 'backdrop-blur', 'border-b', 'border-border');
+            } else {
+                navbar.classList.remove('bg-card/90', 'backdrop-blur', 'border-b', 'border-border');
+            }
+        });
+
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('section-visible');
+                }
+            });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll('.section-hidden').forEach(el => observer.observe(el));
+
+        window.addEventListener('resize', () => {
+            if (window.innerWidth >= 768) mobileMenu.classList.add('hidden');
+        });
+    </script>
+</body>
+
+</html>
