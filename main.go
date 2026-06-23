@@ -26,6 +26,56 @@ func main() {
 		go handleClient(conn)
 	}
 }
+
+func decodeUrlEncoded(src []byte) []byte {
+	w := 0
+	for r := 0; r < len(src); r++ {
+		switch src[r] {
+		case '+':
+			src[w] = ' '
+			w++
+		case '%':
+			if r+2 < len(src) {
+				b, err := parseHexPair(src[r+1], src[r+2])
+				if err == nil {
+					src[w] = b
+					w++
+					r += 2
+					continue
+				}
+			}
+			src[w] = src[r]
+			w++
+		default:
+			src[w] = src[r]
+			w++
+		}
+	}
+	return src[:w]
+}
+
+func parseHexPair(h1, h2 byte) (byte, error) {
+	val1, err1 := hexnconvert(h1)
+	val2, err2 := hexnconvert(h2)
+	if err1 != nil || err2 != nil {
+		return 0, fmt.Errorf("invalid hex sequence")
+	}
+	return (val1 << 4) | val2, nil
+}
+
+func hexnconvert(b byte) (byte, error) {
+	switch {
+	case b >= '0' && b <= '9':
+		return b - '0', nil
+	case b >= 'a' && b <= 'f':
+		return b - 'a' + 10, nil
+	case b >= 'A' && b <= 'F':
+		return b - 'A' + 10, nil
+	default:
+		return 0, fmt.Errorf("not hex")
+	}
+}
+
 func handleClient(conn net.Conn) {
 	defer conn.Close()
 	startLineBytes, err := readLine(conn)
@@ -62,8 +112,8 @@ func handleClient(conn net.Conn) {
 			if err != nil {
 				return
 			}
-
-			fmt.Printf("Form Data Received as []byte: %s\n", bodyBuffer)
+			decodedBody := decodeUrlEncoded(bodyBuffer)
+			fmt.Printf("Form Data Received as []byte: %s\n", decodedBody)
 
 			successHTML := "<h1>Thank you, message received!</h1><a href='/'>Go Back</a>"
 			sendSimpleResponse(conn, "HTTP/1.1 200 OK", successHTML)
